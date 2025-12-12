@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Medico - Poliambulatorio Luigi Einaudi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Stili aggiuntivi per la nuova struttura */
+        .medical-director {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto 40px;
+            max-width: 900px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .medical-director.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .director-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .director-name {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .director-info {
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* NUOVA GRIGLIA CSS PER ALLINEAMENTO PERFETTO */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .specialty-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 200px; /* Altezza minima per uniformità */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .specialty-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .specialty-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(26, 109, 56, 0.1);
+            min-height: 60px; /* Altezza fissa per l'intestazione */
+            flex-shrink: 0; /* Impedisce all'header di restringersi */
+        }
+        
+        .specialty-square {
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .specialty-title {
+            color: var(--fuchsia-color);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0;
+            line-height: 1.3;
+            flex-grow: 1;
+        }
+        
+        .doctors-list-container {
+            flex-grow: 1; /* Occupa tutto lo spazio disponibile */
+            display: flex;
+            flex-direction: column;
+            min-height: 150px; /* Altezza minima per uniformità */
+        }
+        
+        .doctors-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Fai espandere la lista per riempire lo spazio */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .doctor-item {
+            margin-bottom: 8px;
+            min-height: 28px; /* Altezza fissa per ogni riga */
+            display: flex;
+            align-items: center;
+        }
+        
+        .doctor-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 5px 0;
+            border-radius: 0;
+            background-color: transparent !important;
+            width: 100%;
+        }
+        
+        .doctor-link:hover {
+            color: var(--primary-color);
+            background-color: transparent !important;
+            padding-left: 5px;
+        }
+
+        .page-header {
+    background-image: url('images/tua-nuova-foto.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+        
+        /* Elemento vuoto per mantenere l'allineamento */
+        .empty-space {
+            visibility: hidden;
+            height: 28px; /* Stessa altezza di doctor-item */
+            margin-bottom: 8px;
+        }
+        
+        /* Responsive per tablet */
+        @media (max-width: 992px) {
+            .staff-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+        
+        /* Responsive per mobile */
+        @media (max-width: 768px) {
+            .staff-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .medical-director {
+                padding: 20px;
+                margin: 20px auto 30px;
+            }
+            
+            .director-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="staff-page">
+    <!-- Navbar Avanzata - Aggiornata come marcorossi.html -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="diagnostica.html">DIAGNOSTICA</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="terapie.html" role="button">Terapie</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="terapie.htm#fisica">Terapie Fisiche</a></li>
+                            <li><a class="dropdown-item" href="terapie.html#test">Test Allergologici e Piani Alimentari Personalizzati</a></li>
+                            <li><a class="dropdown-item" href="terapie.html#alternative">Terapie Alternative</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="servizi.html" id="serviziDropdown" role="button">
+                            SERVIZI
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="servizi.html#medicina-legale">Medicina Legale ed Assicurativa</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-sport">Medicina Sportiva</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-lavoro">Medicina del Lavoro</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="staff.html">SPECIALISTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#events">EVENTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contacts">CONTATTI</a>
+                    </li>
+                </ul>
+                <div class="button-container">
+                    <a href="tel:+390173742501" class="btn btn-call">
+                        <i class="fas fa-phone me-2"></i>CHIAMA ORA
+                    </a>
+                    <a href="prenota-online.html" class="btn btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>PRENOTA ONLINE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header per Staff Medico -->
+    <section class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Staff Medico</li>
+                </ol>
+            </nav>
+            <h1 class="page-title">Staff Medico</h1>
+            <p class="page-subtitle">Il nostro team di medici specialisti e professionisti sanitari al tuo servizio</p>
+        </div>
+    </section>
+
+    <!-- Sezione Staff Medico -->
+    <section class="staff-section">
+        <div class="container">
+            <!-- Direttore Sanitario -->
+            <div class="medical-director" id="medical-director">
+                <h2 class="director-title">Direttore Sanitario</h2>
+                <div class="director-name">Dr. Peluso Pierluigi</div>
+                <div class="director-info">
+                    Iscritto all'Albo Provinciale dei Medici Chirurghi di CUNEO al n. 2549
+                </div>
+            </div>
+            
+            <!-- Barra di ricerca per nome -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-box" placeholder="Cerca un medico...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <!-- Dropdown per specializzazioni -->
+            <div class="specialty-dropdown-container">
+                <select id="specialtyDropdown" class="specialty-dropdown">
+                    <option value="">Tutte le specializzazioni</option>
+                    <!-- Le opzioni verranno caricate dinamicamente qui -->
+                </select>
+                <div class="dropdown-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            
+            <!-- Nuova griglia per allineamento perfetto -->
+            <div class="staff-grid" id="staff-container">
+                <!-- Le specializzazioni verranno caricate dinamicamente qui -->
+            </div>
+        </div>
+    </section>
+
+     <!-- FOOTER (NUOVO) -->
+     <footer class="footer" id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="footer-logo">
+                    <p><span style="color: white;"> <strong style="color: white;">Poliambulatorio Luigi Einaudi</strong></span> <br>
+                    Centro Medico Specialistico a Dogliani</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-contact">
+                        <h5>Contatti</h5>
+                        <p>
+                            Via Torino 118/B<br>
+                            12063 Dogliani (CN)<br>
+                            Tel: 0173 742501
+                        </p>
+                    </div>
+                    <div class="footer-hours">
+                        <h5>Orari di apertura</h5>
+                        <p>
+                            Dal Lunedì al Venerdì<br>
+                            8.30 – 12.30 / 14.00 – 20.00<br>
+                            Sabato 8.30 – 12.30
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="footer-social">
+                        <h5>Seguici sui Nostri Canali Social</h5>
+                        <div class="social-icons-container">
+                            <a href="#" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Poliambulatorio Luigi Einaudi - P.I. 03611100045</p>
+                <p>Autorizzazione Sanitaria n.492 del 23/03/2016</p>
+                <p>&copy; 2025 Poliambulatorio Luigi Einaudi. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Dati dello staff medico AGGIORNATI con nuovi medici
+        const staffData = {
+            "Biologa Nutrizionista": [
+                { name: "Dr.ssa Boffa Maura", url: "boffamaura.html" }
+            ],
+            "Cardiologo": [
+                { name: "Dr. Lombardo Enrico", url: "lombardoenrico.html" }
+            ],
+            "Chirurgo Generale e Proctologo": [
+                { name: "Dr. Perotto Fabrizio", url: "perottofabrizio.html" }
+            ],
+            "Chirurgo Vascolare": [
+                { name: "Dr. Frola Edoardo", url: "frolaedoardo.html" },
+                { name: "Dr.ssa Pitzalis Beatrice", url: "pitzalisbeatrice.html" }
+            ],
+            "Dermatologo": [
+                { name: "Dr. Cacciapuoti Marco", url: "cacciapuotimarco.html" }
+            ],
+            "Dietista": [
+                { name: "Dr.ssa Camperi Romina", url: "camperiromina.html" },
+                { name: "Dr.ssa Negro Federica", url: "negrofederica.html" }
+            ],
+            "Radiologo": [
+                { name: "Dr. Scheurer Christoph", url: "scheurerchristoph.html" }
+            ],
+            "Endocrinologo, Geriatra, Diabetologo": [
+                { name: "Dr. Magro Giampaolo", url: "magrogiampaolo.html" }
+            ],
+            "Fisioterapista": [
+                { name: "Dr. Germanetto Danilo", url: "germanettodanilo.html" },
+                { name: "Dr. Marengo Federico", url: "marengofederico.html" }
+            ],
+            "Gastroenterologo": [
+                { name: "Dr. Boscarino Sandro", url: "boscarinosandro.html" }
+            ],
+            "Ginecologa": [
+                { name: "Dr.ssa Pettinau Grazia", url: "pettinaugrazia.html" }
+            ],
+            "Ginecologo e Senologo": [
+                { name: "Dr. Tagliati Danilo", url: "tagliatidanilo.html" }
+            ],
+            "Ginecologo": [
+                { name: "Dr. Basile Alessandro", url: "basilealessandro.html" }
+            ],
+            "Logopedista": [
+                { name: "Dr.ssa Ponzo Francesca", url: "ponzofrancesca.html" }
+            ],
+            "Nefrologo": [
+                { name: "Dr. Tattoli Fabio", url: "tattolifabio.html" }
+            ],
+            "Neurologo": [
+                { name: "Dr. Bergesio Giovanni", url: "bergesiogiovanni.html" }
+            ],
+            "Neurologo e Psichiatra": [
+                { name: "Dr. Cavallini Maurizio", url: "cavallinimaurizio.html" }
+            ],
+            "Oculista": [
+                { name: "Dr.ssa Grosso Silvia", url: "grossosilvia.html" }
+            ],
+            "Ortopedico e Medico Legale": [
+                { name: "Dr. Cenna Enzo", url: "cennaenzo.html" }
+            ],
+            "Ortopedico": [
+                { name: "Dr. Egidio Antonio Carmine", url: "egidioantoniocarmine.html" },
+                { name: "Dr. Balboni Enrico", url: "balbonienrico.html" }
+            ],
+            "Neuropsicomotricista": [
+                { name: "Dr.ssa Gallo Giorgia", url: "gallogiorgia.html" }
+            ],
+            "Otorinolaringoiatra": [
+                { name: "Dr. Guzzo Giovanni", url: "guzzogiovanni.html" }
+            ],
+            "Pediatra": [
+                { name: "Dr. Di Bono Massimo", url: "dibonomassimo.html" }
+            ],
+            "Pneumologo": [
+                { name: "Dr. Tamorri Ettore", url: "tamorriettore.html" },
+                { name: "Dr. Proietti Carlo", url: "proietticarlo.html" }
+            ],
+            "Psicologa": [
+                { name: "Dr.ssa Gambino Valentina", url: "gambinovalentina.html" }
+            ],
+            "Psicologa Clinica": [
+                { name: "Dr.ssa Bonino Paola", url: "boninopaola.html" }
+            ],
+            "Reumatologo": [
+                { name: "Dr. Peluso Pierluigi", url: "pelusopierluigi.html" }
+            ],
+            "Urologo": [
+                { name: "Dr. Oppezzi Gianfilippo", url: "oppezzigianfilippo.html" },
+                { name: "Dr.ssa Venezia Valeria Carolina", url: "veneziavaleriacarolina.html" },
+                { name: "Dr. Dadone", url: "dadone.html" }
+            ]
+        };
+
+        // Calcola il numero massimo di medici per specializzazione
+        function getMaxDoctorsCount() {
+            let max = 0;
+            for (const specialty in staffData) {
+                if (staffData[specialty].length > max) {
+                    max = staffData[specialty].length;
+                }
+            }
+            return max;
+        }
+
+        // Funzione per caricare il dropdown delle specializzazioni
+        function loadSpecialtyDropdown() {
+            const specialtyDropdown = document.getElementById('specialtyDropdown');
+            
+            // Ordina le specializzazioni alfabeticamente
+            const specialties = Object.keys(staffData).sort();
+            
+            // Aggiungi le opzioni al dropdown
+            specialties.forEach(specialty => {
+                const option = document.createElement('option');
+                option.value = specialty;
+                option.textContent = specialty;
+                specialtyDropdown.appendChild(option);
+            });
+        }
+
+        // Funzione per caricare lo staff
+        function loadStaff(filterName = '', filterSpecialty = '') {
+            const staffContainer = document.getElementById('staff-container');
+            staffContainer.innerHTML = '';
+            
+            // Filtra le specializzazioni che contengono medici che corrispondono alla ricerca
+            let filteredSpecialties = Object.keys(staffData).filter(specialty => {
+                // Se è specificata una specialità, considera solo quella
+                if (filterSpecialty && specialty !== filterSpecialty) {
+                    return false;
+                }
+                
+                const filteredDoctors = staffData[specialty].filter(doctor => 
+                    doctor.name.toLowerCase().includes(filterName.toLowerCase())
+                );
+                return filteredDoctors.length > 0;
+            }).sort();
+            
+            // Se non ci sono risultati, mostra un messaggio
+            if (filteredSpecialties.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'col-12 text-center py-4';
+                noResults.innerHTML = `<p class="text-muted">Nessun medico trovato per i criteri di ricerca.</p>`;
+                staffContainer.appendChild(noResults);
+                return;
+            }
+            
+            // Calcola il numero massimo di medici per allineare le righe
+            const maxDoctors = getMaxDoctorsCount();
+            
+            // Crea una card per ogni specializzazione
+            filteredSpecialties.forEach(specialty => {
+                const specialtyCard = document.createElement('div');
+                specialtyCard.className = 'specialty-card';
+                
+                // Header con quadratino colorato e specializzazione
+                const specialtyHeader = document.createElement('div');
+                specialtyHeader.className = 'specialty-header';
+                
+                const specialtySquare = document.createElement('div');
+                specialtySquare.className = 'specialty-square';
+                
+                const specialtyTitle = document.createElement('h3');
+                specialtyTitle.className = 'specialty-title';
+                specialtyTitle.textContent = specialty;
+                
+                specialtyHeader.appendChild(specialtySquare);
+                specialtyHeader.appendChild(specialtyTitle);
+                
+                // Contenitore per la lista dei medici
+                const doctorsListContainer = document.createElement('div');
+                doctorsListContainer.className = 'doctors-list-container';
+                
+                // Lista dei medici
+                const doctorsList = document.createElement('ul');
+                doctorsList.className = 'doctors-list';
+                
+                // Filtra i medici per questa specialità
+                const doctorsInSpecialty = staffData[specialty].filter(doctor => 
+                    doctor.name.toLowerCase().includes(filterName.toLowerCase())
+                );
+                
+                // Aggiungi i medici effettivi
+                doctorsInSpecialty.forEach(doctor => {
+                    const doctorItem = document.createElement('li');
+                    doctorItem.className = 'doctor-item';
+                    
+                    const doctorLink = document.createElement('a');
+                    doctorLink.className = 'doctor-link';
+                    doctorLink.href = doctor.url;
+                    doctorLink.textContent = doctor.name;
+                    
+                    doctorItem.appendChild(doctorLink);
+                    doctorsList.appendChild(doctorItem);
+                });
+                
+                // Aggiungi elementi vuoti per allineare l'altezza
+                const doctorsCount = doctorsInSpecialty.length;
+                for (let i = doctorsCount; i < maxDoctors; i++) {
+                    const emptyItem = document.createElement('li');
+                    emptyItem.className = 'empty-space';
+                    emptyItem.innerHTML = '&nbsp;';
+                    doctorsList.appendChild(emptyItem);
+                }
+                
+                // Assembla la card
+                doctorsListContainer.appendChild(doctorsList);
+                specialtyCard.appendChild(specialtyHeader);
+                specialtyCard.appendChild(doctorsListContainer);
+                staffContainer.appendChild(specialtyCard);
+            });
+            
+            // Rivelare tutte le card dopo un breve ritardo per l'animazione
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.specialty-card');
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('reveal');
+                    }, index * 50); // Ritardo a scalare per effetto onda
+                });
+            }, 100);
+        }
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const elementsToReveal = document.querySelectorAll('.medical-director, .page-title, .page-subtitle, .breadcrumb, .search-container, .specialty-dropdown-container, .specialty-card, .footer');
+            
+            elementsToReveal.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('reveal');
+                }
+            });
+        }
+
+        // Caricamento iniziale
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSpecialtyDropdown();
+            loadStaff();
+            
+            // Funzionalità di ricerca per nome
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const selectedSpecialty = document.getElementById('specialtyDropdown').value;
+                loadStaff(this.value, selectedSpecialty);
+                // Trigger reveal per gli elementi appena caricati
+                setTimeout(revealOnScroll, 100);
+            });
+            
+            // Funzionalità di filtro per specializzazione
+            const specialtyDropdown = document.getElementById('specialtyDropdown');
+            specialtyDropdown.addEventListener('change', function() {
+                const searchTerm = document.getElementById('searchInput').value;
+                loadStaff(searchTerm, this.value);
+                // Trigger reveal per gli elementi appena caricati
+                setTimeout(revealOnScroll, 100);
+            });
+            
+            // Trigger iniziale per le animazioni
+            setTimeout(revealOnScroll, 100);
+            
+            // Rivelare direttore sanitario immediatamente
+            const directorElement = document.getElementById('medical-director');
+            if (directorElement) {
+                setTimeout(() => {
+                    directorElement.classList.add('reveal');
+                }, 300);
+            }
+        });
+
+        // Esegui reveal durante lo scroll
+        window.addEventListener('scroll', revealOnScroll);
+
+        // Navbar shrink on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('shrink');
+            } else {
+                document.querySelector('.navbar').classList.remove('shrink');
+            }
+        });
+        
+        // Dropdown al passaggio del mouse (per dispositivi non touch)
+        if (window.matchMedia("(min-width: 992px)").matches) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', function() {
+                    this.querySelector('.dropdown-menu').classList.add('show');
+                });
+                
+                dropdown.addEventListener('mouseleave', function() {
+                    this.querySelector('.dropdown-menu').classList.remove('show');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

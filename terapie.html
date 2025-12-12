@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terapie - Poliambulatorio Luigi Einaudi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="terapie-page">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="diagnostica.html">DIAGNOSTICA</a>
+                    </li>
+                    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="terapie.html" id="terapieDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Terapie
+    </a>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="terapie.html#fisica">Terapie Fisiche</a></li>
+        <li><a class="dropdown-item" href="terapie.html#test">Test Allergologici e Piani Alimentari Personalizzati</a></li>
+        <li><a class="dropdown-item" href="terapie.html#alternative">Terapie Alternative</a></li>
+    </ul>
+</li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="servizi.html" id="serviziDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            SERVIZI
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="servizi.html#medicina-legale">Medicina Legale ed Assicurativa</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-sport">Medicina Sportiva</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-lavoro">Medicina del Lavoro</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="staff.html">SPECIALISTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#events">EVENTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contacts">CONTATTI</a>
+                    </li>
+                </ul>
+                <div class="button-container">
+                    <a href="tel:+390173742501" class="btn btn-call">
+                        <i class="fas fa-phone me-2"></i>CHIAMA ORA
+                    </a>
+                    <a href="prenota-online.html" class="btn btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>PRENOTA ONLINE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Terapie</li>
+                </ol>
+            </nav>
+            <h1 class="page-title">Terapie</h1>
+            <p class="page-subtitle">Scopri i nostri trattamenti specializzati per il tuo benessere completo</p>
+        </div>
+    </section>
+
+    <!-- Sezione Terapie -->
+    <section class="terapie-section">
+        <div class="container">
+            <!-- Category Bar -->
+            <div class="category-bar" id="categoryBar">
+                <button class="category-btn active" data-category="fisica">
+                    Terapie Fisiche
+                </button>
+                <button class="category-btn" data-category="test">
+                    Test Allergologici e <br> Piani Alimentari
+                </button>
+                <button class="category-btn" data-category="alternative">
+                    Terapie Alternative
+                </button>
+            </div>
+
+            <!-- Contenuto Terapia Fisica -->
+            <div class="therapy-content active" id="fisica">
+                <h3 class="section-title">Terapia Fisica</h3>
+                <div class="therapy-list">
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/logopedia.jpg" alt="Logopedia">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Logopedia</h3>
+                            <p>La Logopedia (dal greco "logos" parola e "paideia" educazione) si occupa del trattamento dei disturbi del linguaggio e della comunicazione nei bambini, negli adulti e negli anziani.</p>
+                            <a href="logopedia.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/fisioterapia.jpg" alt="Fisioterapia">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Fisioterapia</h3>
+                            <p>La Fisioterapia si occupa della riabilitazione in campo ortopedico, neurologico e cognitivo.</p>
+                            <a href="fisioterapia.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/podologia.jpg" alt="Podologia">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Podologia</h3>
+                            <p>La Podologia studia la fisiologia, la patologia e i trattamenti del piede.</p>
+                            <a href="podologia.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenuto Terapie e Test -->
+            <div class="therapy-content" id="test">
+                <h3 class="section-title">Test Allergologici e Piani Alimentari Personalizzati</h3>
+                <div class="therapy-list">
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/allergie.jpg">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Test Allergologici</h3>
+                            <p>L'Allergologia previene, tratta e diagnostica le allergie, ovvero l'insieme delle reazioni che l'organismo mette in atto quando entra in contatto con particolari sostanze estranee, definite "allergeni".</p>
+                            <a href="allergologia.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/pianialimentari.jpg" alt="Programmi nutrizionali">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Programmi Nutrizionali</h3>
+                            <p>L'obiettivo della Dietistica, come scienza medica, è quello di inserire un nuovo modo di alimentarsi nell'ambito di un corretto stile di vita e fare in modo che le nozioni acquisite vengano mantenute nel tempo.</p>
+                            <a href="dietistica-nutrizione.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/scleroterapia.jpg" alt="Scleroterapia">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Scleroterapia</h3>
+                            <p>Trattamento per capillari dilatati e piccole vene varicose, migliorando estetica e funzionalità attraverso iniezioni di sostanze sclerosanti che chiudono i vasi anomali, ripristinando la circolazione normale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenuto Terapie Alternative -->
+            <div class="therapy-content" id="alternative">
+                <h3 class="section-title">Terapie Alternative</h3>
+                <div class="therapy-list">
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/agountura.jpg" alt="Agopuntura">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Agopuntura</h3>
+                            <p>L'Agopuntura è una tecnica terapeutica che consiste nel trattamento e nella prevenzione di varie patologie.</p>
+                            <a href="agopuntura.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="therapy-item">
+                        <div class="therapy-image">
+                            <img src="images/omeopatia.jpg" alt="Omeopatia">
+                        </div>
+                        <div class="therapy-info">
+                            <h3>Omeopatia</h3>
+                            <p>L'Omeopatia, come medicina non convenzionale, propone un tipo di cura che guarda alla totalità della persona e non solo alla malattia in sé.</p>
+                            <a href="omeopatia.html" class="service-link">Scopri di più <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (NUOVO) -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="footer-logo">
+                    <p><span style="color: white;"> <strong style="color: white;">Poliambulatorio Luigi Einaudi</strong></span> <br>
+                    Centro Medico Specialistico a Dogliani</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-contact">
+                        <h5>Contatti</h5>
+                        <p>
+                            Via Torino 118/B<br>
+                            12063 Dogliani (CN)<br>
+                            Tel: 0173 742501
+                        </p>
+                    </div>
+                    <div class="footer-hours">
+                        <h5>Orari di apertura</h5>
+                        <p>
+                            Dal Lunedì al Venerdì<br>
+                            8.30 – 12.30 / 14.00 – 20.00<br>
+                            Sabato 8.30 – 12.30
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="footer-social">
+                        <h5>Seguici sui Nostri Canali Social</h5>
+                        <div class="social-icons-container">
+                            <a href="#" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Poliambulatorio Luigi Einaudi - P.I. 03611100045</p>
+                <p>Autorizzazione Sanitaria n.492 del 23/03/2016</p>
+                <p>&copy; 2025 Poliambulatorio Luigi Einaudi. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar shrink on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('shrink');
+            } else {
+                document.querySelector('.navbar').classList.remove('shrink');
+            }
+        });
+        
+        // Dropdown al passaggio del mouse (per dispositivi non touch)
+        if (window.matchMedia("(min-width: 992px)").matches) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', function() {
+                    this.querySelector('.dropdown-menu').classList.add('show');
+                });
+                
+                dropdown.addEventListener('mouseleave', function() {
+                    this.querySelector('.dropdown-menu').classList.remove('show');
+                });
+            });
+        }
+        
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const elementsToReveal = document.querySelectorAll('.page-title, .page-subtitle, .breadcrumb, .category-btn, .section-title, .therapy-item');
+            
+            elementsToReveal.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('reveal');
+                }
+            });
+        }
+
+        // Esegui reveal durante lo scroll e al caricamento
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Gestione cambio categoria terapie
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const therapyContents = document.querySelectorAll('.therapy-content');
+            
+            // Funzione per attivare una categoria specifica
+            function activateCategory(categoryId) {
+                // Rimuovi classe active da tutti i bottoni e contenuti
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                therapyContents.forEach(content => content.classList.remove('active'));
+                
+                // Aggiungi classe active al bottone e contenuto corrispondente
+                const targetButton = document.querySelector(`.category-btn[data-category="${categoryId}"]`);
+                const targetContent = document.getElementById(categoryId);
+                
+                if (targetButton && targetContent) {
+                    targetButton.classList.add('active');
+                    targetContent.classList.add('active');
+                    
+                    // Trigger reveal per gli elementi appena mostrati
+                    setTimeout(revealOnScroll, 100);
+                    
+                    // Scroll alla sezione
+                    setTimeout(() => {
+                        const section = document.querySelector('.terapie-section');
+                        if (section) {
+                            section.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 100);
+                }
+            }
+            
+            // Click sui bottoni categoria
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    activateCategory(category);
+                });
+            });
+            
+            // Gestione link dropdown quando sei GIÀ nella pagina terapie.html
+            const dropdownLinks = document.querySelectorAll('.dropdown-item[href*="terapie.html#"]');
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // Previene la navigazione
+                    
+                    // Estrae l'hash dal link (es: "terapie.html#fisica" -> "fisica")
+                    const href = this.getAttribute('href');
+                    const hashIndex = href.indexOf('#');
+                    if (hashIndex !== -1) {
+                        const targetId = href.substring(hashIndex + 1);
+                        activateCategory(targetId);
+                    }
+                });
+            });
+            
+            // Gestisci l'hash nell'URL quando la pagina si carica
+            if (window.location.hash) {
+                const hashCategory = window.location.hash.substring(1); // Rimuove il #
+                activateCategory(hashCategory);
+            }
+            
+            // Trigger iniziale per le animazioni
+            setTimeout(revealOnScroll, 100);
+        });
+    </script>
+</body>
+</html>
