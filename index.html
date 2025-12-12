@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poliambulatorio Luigi Einaudi - Centro Medico Dogliani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="logo">
+            </a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="navbar-toggler">
+                <span class="navbar-toggler-icon"></span>
+            </label>
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="diagnostica.html">DIAGNOSTICA</a>
+                    </li>
+                    <li class="nav-item dropdown-item-wrapper">
+                        <a class="nav-link" href="terapie.html">Terapie</a>
+                        <ul class="dropdown-menu desktop-only">
+                            <li><a class="dropdown-item" href="terapie.htm#fisica">Terapie Fisiche</a></li>
+                            <li><a class="dropdown-item" href="terapie.html#test">Test Allergologici e Piani Alimentari Personalizzati</a></li>
+                            <li><a class="dropdown-item" href="terapie.html#alternative">Terapie Alternative</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown-item-wrapper">
+                        <a class="nav-link" href="servizi.html">SERVIZI</a>
+                        <ul class="dropdown-menu desktop-only">
+                            <li><a class="dropdown-item" href="servizi.html#medicina-legale">Medicina Legale ed Assicurativa</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-sport">Medicina Sportiva</a></li>
+                            <li><a class="dropdown-item" href="servizi.html#medicina-lavoro">Medicina del Lavoro</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="staff.html">SPECIALISTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">EVENTI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">CONTATTI</a>
+                    </li>
+                </ul>
+                <div class="button-container">
+                    <a href="tel:+390173742501" class="btn btn-call">
+                        <i class="fas fa-phone me-2"></i>CHIAMA ORA
+                    </a>
+                    <a href="prenota-online.html" class="btn btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>PRENOTA ONLINE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   <!-- HERO SLIDESHOW -->
+<section class="hero-section">
+    <div class="hero-slides">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('images/slide1.jpg')">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="part-1">Poliambulatorio</span>
+                    <span class="part-1">Luigi</span>
+                    <span class="part-1">Einaudi</span>
+                </h1>
+                <p class="hero-description">
+                    Centro Medico all'avanguardia per le visite specialistiche aperto a Dogliani
+                </p>
+                <div class="hero-buttons">
+                    <a href="tel:+390173742501" class="hero-btn hero-btn-call">
+                        <i class="fas fa-phone me-2"></i>Chiama Ora
+                    </a>
+                    <a href="prenota-online.html" class="hero-btn hero-btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>Prenota Online
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('images/slide2.jpg')">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="part-1">Poliambulatorio</span>
+                    <span class="part-1">Luigi</span>
+                    <span class="part-1">Einaudi</span>
+                </h1>
+                <p class="hero-description">
+                    Ci impegniamo ad offrirti Servizi sanitari di alta qualità.
+                </p>
+                <div class="hero-buttons">
+                    <a href="tel:+390173742501" class="hero-btn hero-btn-call">
+                        <i class="fas fa-phone me-2"></i>Chiama Ora
+                    </a>
+                    <a href="prenota-online.html" class="hero-btn hero-btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>Prenota Online
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="hero-slide" style="background-image: url('images/slide3.jpg')">
+            <div class="hero-content">
+                <div class="service-list">
+                    <h3>Presso di noi, puoi trovare per le tue esigenze:</h3>
+                    <ul>
+                        <li>Visite Specialistiche</li>
+                        <li>Esami Diagnostici</li>
+                        <li>Visite Medico Sportive</li>
+                        <li>Fisioterapia</li>
+                        <li>Medicina del Lavoro</li>
+                        <li>e molto altro ancora...</li>
+                    </ul>
+                    <p class="special-message">la tua salute e la tua fiducia sono la cosa più importante per noi.</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="tel:+390173742501" class="hero-btn hero-btn-call">
+                        <i class="fas fa-phone me-2"></i>Chiama Ora
+                    </a>
+                    <a href="prenota-online.html" class="hero-btn hero-btn-book">
+                        <i class="fas fa-calendar-check me-2"></i>Prenota Online
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- Slide 4 -->
+<div class="hero-slide" style="background-image: url('images/slide4.png')">
+    <div class="hero-content">
+        <div class="info-slide-box">
+            <h2>Come Trovarci</h2>
+            
+            <div class="info-item">
+                <h3 style="color: #ebab63;"><i class="fas fa-map-marker-alt"></i> Indirizzo</h3>
+                <p><strong>Via Torino 118/B<br>12063 Dogliani (CN)</strong></p>
+            </div>
+            
+            <div class="info-item">
+                <h3 style="color: #ebab63;"><i class="fas fa-clock"></i> Orari di Apertura</h3>
+                <div class="info-hours">
+                    <p><strong>Lunedì - Venerdì:</strong> 8.30-12.30 / 14.00-20.00</p>
+                    <p><strong>Sabato:</strong> <span style="padding-left: 92px;">8.30-12.30</span></p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <h3 style="color: #ebab63;"><i class="fas fa-phone"></i> Contatti</h3>
+                <p><strong>Tel: 0173 742501</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+</section>
+        
+        <!-- CONTROLLI SLIDESHOW -->
+        <button class="slide-nav prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slide-nav next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="slide-indicators">
+            <div class="slide-indicator active"></div>
+            <div class="slide-indicator"></div>
+            <div class="slide-indicator"></div>
+            <div class="slide-indicator"></div>
+        </div>
+        
+        <a href="#services" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="service-boxes">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="service-box">
+                            <div class="service-image" style="background-image: url('images/diagnostica.jpg');"></div>
+                            <div class="service-content">
+                                <div>
+                                    <div class="service-icon">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                    <h3 class="service-title">SPECIALIZZAZIONI MEDICHE</h3>
+                                    <p class="service-description">Prenditi cura di te con il supporto di professionisti dedicati.</p>
+                                </div>
+                                <div class="service-links">
+                                    <a href="diagnostica.html" class="service-link">
+                                        Scopri di più <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="service-box">
+                            <div class="service-image" style="background-image: url('images/terapie.jpg');"></div>
+                            <div class="service-content">
+                                <div>
+                                    <div class="service-icon">
+                                        <i class="fas fa-pills"></i>
+                                    </div>
+                                    <h3 class="service-title">TERAPIE</h3>
+                                    <p class="service-description">Terapie che integrano scienza, prevenzione e benessere naturale.</p>
+                                </div>
+                                <div class="service-links">
+                                    <a href="terapie.html#fisica" class="service-link">
+                                        Terapia Fisica <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="terapie.html#test" class="service-link">
+                                        Test Allergologici e Piani Alimentari <i class="fas fa-arrow-right"></i>
+                                        <a href="terapie.html#alternative" class="service-link">
+                                            Terapie Alternative <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- AGGIUNTA: Altri due service box -->
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="service-box">
+                            <div class="service-image" style="background-image: url('images/servizi.jpg');"></div>
+                            <div class="service-content">
+                                <div>
+                                    <div class="service-icon">
+                                        <i class="fas fa-running"></i>
+                                    </div>
+                                    <h3 class="service-title">SERVIZI</h3>
+                                    <p class="service-description">Supporto medico e valutazioni professionali per sportivi, aziende e privati.</p>
+                                </div>
+                                <div class="service-links">
+                                    <a href="servizi.html#medicina-lavoro" class="service-link">
+                                        Medicina del Lavoro <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="servizi.html#medicina-sport" class="service-link">
+                                        Medicina Sportiva <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="servizi.html#medicina-legale" class="service-link">
+                                        Medicina Legale ed Assicurativa <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="service-box">
+                            <div class="service-image" style="background-image: url('images/specialisti.jpg');"></div>
+                            <div class="service-content">
+                                <div>
+                                    <div class="service-icon">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <h3 class="service-title">I NOSTRI SPECIALISTI</h3>
+                                    <p class="service-description">Un team di medici e specialisti qualificati al servizio della tua salute e benessere.</p>
+                                </div>
+                                <div class="service-links">
+                                    <a href="staff.html" class="service-link">
+                                        Scopri i nostri Medici <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE EVENTI (NUOVA) -->
+    <section class="events-section" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Eventi e Iniziative</h2>
+                <p>Scopri i prossimi eventi organizzati dal nostro poliambulatorio</p>
+            </div>
+            <div class="row" id="events-container">
+                <!-- Gli eventi verranno generati dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE CONTATTI (NUOVA) -->
+    <section class="contacts-section" id="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contatti e Orari</h2>
+                <p>Vieni a trovarci nella nostra sede di Dogliani</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Indirizzo</h4>
+                                <p>Via Torino 118/B – 12063 Dogliani CN</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Telefono</h4>
+                                <p>0173 742501</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>polieinaudi@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Come raggiungerci</h4>
+                                <p>Ci troviamo a Dogliani, di fronte al Mercatò. <br> Disponiamo di un ampio parcheggio libero.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="opening-hours">
+                        <h4>Orari di apertura</h4>
+                        <table class="hours-table">
+                            <tr>
+                                <td>Lunedì</td>
+                                <td>8.30-12.30</td>
+                                <td>14.00 – 20.00</td>
+                            </tr>
+                            <tr>
+                                <td>Martedì</td>
+                                <td>8.30-12.30</td>
+                                <td>14.00 – 20.00</td>
+                            </tr>
+                            <tr>
+                                <td>Mercoledì</td>
+                                <td>8.30-12.30</td>
+                                <td>14.00 – 20.00</td>
+                            </tr>
+                            <tr>
+                                <td>Giovedì</td>
+                                <td>8.30-12.30</td>
+                                <td>14.00 – 20.00</td>
+                            </tr>
+                            <tr>
+                                <td>Venerdì</td>
+                                <td>8.30-12.30</td>
+                                <td>14.00 – 20.00</td>
+                            </tr>
+                            <tr>
+                                <td>Sabato</td>
+                                <td>8.30-12.30</td>
+                                <td style="text-align: center;">Chiuso</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mappa -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2843.994792943718!2d7.934232112061787!3d44.53573917095326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d2a4e072ec0a49%3A0xa6f72609e1f413d5!2sPoliambulatorio%20Luigi%20Einaudi!5e0!3m2!1sit!2sit!4v1763076696873!5m2!1sit!2sit" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (NUOVO) -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <img src="images/logo.JPG" alt="Poliambulatorio Luigi Einaudi" class="footer-logo">
+                    <p><span style="color: white;"> <strong style="color: white;">Poliambulatorio Luigi Einaudi</strong></span> <br>
+                    Centro Medico Specialistico a Dogliani</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-contact">
+                        <h5>Contatti</h5>
+                        <p>
+                            Via Torino 118/B<br>
+                            12063 Dogliani (CN)<br>
+                            Tel: 0173 742501
+                        </p>
+                    </div>
+                    <div class="footer-hours">
+                        <h5>Orari di apertura</h5>
+                        <p>
+                            Dal Lunedì al Venerdì<br>
+                            8.30 – 12.30 / 14.00 – 20.00<br>
+                            Sabato 8.30 – 12.30
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="footer-social">
+                        <h5>Seguici sui Nostri Canali Social</h5>
+                        <div class="social-icons-container">
+                            <a href="#" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Poliambulatorio Luigi Einaudi - P.I. 03611100045</p>
+                <p>Autorizzazione Sanitaria n.492 del 23/03/2016</p>
+                <p>&copy; 2025 Poliambulatorio Luigi Einaudi. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== SLIDESHOW INIZIALIZZATO ===');
+
+            // FUNZIONE PER DETERMINARE LO STATO DELL'EVENTO
+            function getEventStatus(eventDate) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                const event = new Date(eventDate);
+                event.setHours(0, 0, 0, 0);
+                
+                if (event.getTime() === today.getTime()) {
+                    return "today";
+                } else if (event > today) {
+                    return "upcoming";
+                } else {
+                    return "past";
+                }
+            }
+
+            // FUNZIONE PER FORMATTARE LA DATA
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                return date.toLocaleDateString('it-IT', options);
+            }
+
+            // FUNZIONE PER GENERARE GLI EVENTI
+            function renderEvents(eventsData) {
+                const container = document.getElementById('events-container');
+                if (!container) {
+                    console.error('Container eventi non trovato!');
+                    return;
+                }
+                
+                container.innerHTML = '';
+                
+                eventsData.forEach(event => {
+                    const status = getEventStatus(event.date);
+                    const statusText = status === 'upcoming' ? 'Prossimo' : 
+                                      status === 'today' ? 'Oggi' : 'Passato';
+                    
+                    const eventHTML = `
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="event-card">
+                                <div class="event-image" style="background-image: url('${event.image}')"></div>
+                                <div class="event-content">
+                                    <div class="event-date">
+                                        ${formatDate(event.date)}
+                                        <span class="event-status ${status}">${statusText}</span>
+                                    </div>
+                                    <h3 class="event-title">${event.title}</h3>
+                                    <p class="event-description">${event.description}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.innerHTML += eventHTML;
+                });
+            }
+
+            // CARICAMENTO EVENTI DA FILE JSON
+            fetch('events.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('✓ Eventi caricati con successo:', data.events.length);
+                    renderEvents(data.events);
+                })
+                .catch(error => {
+                    console.error('✗ Errore nel caricamento degli eventi:', error);
+                    const container = document.getElementById('events-container');
+                    if (container) {
+                        container.innerHTML = `
+                            <div class="col-12">
+                                <div class="alert alert-warning text-center">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    Al momento non è possibile caricare gli eventi. Riprova più tardi.
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            
+            // SLIDESHOW VARIABLES
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.hero-slide');
+            const indicators = document.querySelectorAll('.slide-indicator');
+            const totalSlides = slides.length;
+            
+            console.log('Totale slide trovate:', totalSlides);
+            
+            // FUNZIONE PRINCIPALE - MOSTRA SLIDE CON FADE-IN
+            function showSlide(index) {
+                console.log('Cambio slide da', currentSlide, 'a', index);
+                
+                // Rimuovi active da TUTTE le slide e indicatori
+                slides.forEach(s => s.classList.remove('active'));
+                indicators.forEach(i => i.classList.remove('active'));
+                
+                // Aggiungi active alla slide e indicatore corrente
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                
+                currentSlide = index;
+                console.log('✓ Slide', index + 1, 'ora attiva');
+            }
+            
+            // FUNZIONI NAVIGAZIONE
+            function nextSlide() {
+                const nextIndex = (currentSlide + 1) % totalSlides;
+                showSlide(nextIndex);
+            }
+            
+            function prevSlide() {
+                const prevIndex = (currentSlide - 1 + totalSlides) % totalSlides;
+                showSlide(prevIndex);
+            }
+            
+            // PULSANTI AVANTI/INDIETRO
+            const nextBtn = document.querySelector('.slide-nav.next');
+            const prevBtn = document.querySelector('.slide-nav.prev');
+            
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    console.log('Click su NEXT');
+                    nextSlide();
+                });
+            }
+            
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    console.log('Click su PREV');
+                    prevSlide();
+                });
+            }
+            
+            // INDICATORI CLICCABILI
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    console.log('Click su indicatore', index);
+                    showSlide(index);
+                });
+            });
+            
+            // MOSTRA LA PRIMA SLIDE ALL'INIZIO
+            showSlide(0);
+            
+            // AUTO-PLAY: Cambia slide ogni 5 secondi
+            setInterval(nextSlide, 10000);
+            console.log('✓ Auto-play attivato (5 secondi)');
+            
+            // NAVBAR SHRINK ON SCROLL
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shrink');
+                } else {
+                    navbar.classList.remove('shrink');
+                }
+            });
+            
+            // DROPDOWN HOVER (desktop)
+            if (window.matchMedia("(min-width: 992px)").matches) {
+                const dropdowns = document.querySelectorAll('.dropdown');
+                
+                dropdowns.forEach(dropdown => {
+                    dropdown.addEventListener('mouseenter', function() {
+                        this.querySelector('.dropdown-menu').classList.add('show');
+                    });
+                    
+                    dropdown.addEventListener('mouseleave', function() {
+                        this.querySelector('.dropdown-menu').classList.remove('show');
+                    });
+                });
+            }
+            
+            // SMOOTH SCROLL
+            const scrollDownBtn = document.querySelector('.scroll-down');
+            if (scrollDownBtn) {
+                scrollDownBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector('#services').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Smooth scroll per i link della navbar
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // REVEAL ON SCROLL - EFFETTO FADE-IN QUANDO SI ARRIVA ALLA SEZIONE
+            const revealElements = document.querySelectorAll('.service-box, .event-card, .contact-item, .opening-hours, .map-container, .section-title, .footer');
+            
+            const revealOnScroll = function() {
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('reveal');
+                    }
+                });
+            };
+
+            // Controlla all'avvio
+            revealOnScroll();
+            
+            // Controlla durante lo scroll
+            window.addEventListener('scroll', revealOnScroll);
+            
+            console.log('=== TUTTO PRONTO! ===');
+        });
+    </script>
+</body>
+</html>
