@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "title": "Giornata della Prevenzione Cardiovascolare",
+      "date": "2025-01-15",
+      "description": "Controlli gratuiti della pressione arteriosa e consulenze cardiologiche per tutta la giornata.",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "title": "Workshop: Alimentazione e Benessere",
+      "date": "2025-01-20",
+      "description": "Incontro formativo con i nostri nutrizionisti su come migliorare il proprio stile alimentare.",
+      "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "title": "Screening Gratuito Osteoporosi",
+      "date": "2025-02-10",
+      "description": "Esami densitometrici gratuiti per la prevenzione dell'osteoporosi, riservato agli over 60.",
+      "image": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "title": "Open Day Fisioterapia",
+      "date": "2025-02-25",
+      "description": "Giornata dedicata alla fisioterapia con consulenze gratuite e dimostrazioni pratiche.",
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "title": "Giornata Mondiale del Diabete",
+      "date": "2025-03-14",
+      "description": "Screening glicemico gratuito e consulenze diabetologiche con i nostri specialisti.",
+      "image": "https://images.unsplash.com/photo-1584362917165-526a968579e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "title": "Conferenza: Sport e Salute",
+      "date": "2025-03-28",
+      "description": "Incontro con esperti di medicina sportiva su come praticare attività fisica in sicurezza.",
+      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+    }
+  ]
+}
